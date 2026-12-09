@@ -1,0 +1,8 @@
+# Dependências do pipeline e do painel (versões testadas).
+# O notebook instala as dele na primeira célula (inclui matplotlib).
+pandas==3.1.2
+numpy==2.4.6
+requests==2.34.2
+pyarrow==26.0.1
+plotly==7.2.0
+streamlit==1.68.0

@@ -1,0 +1,14 @@
+# Mantém o contexto de build pequeno: sem os ~1,4 GB de CSVs brutos, venv ou git
+database/*.csv
+.venv/
+.git/
+**/__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.ipynb
+.DS_Store
+.vscode/
+.idea/
+Dockerfile
+docker-compose.yml
+.dockerignore

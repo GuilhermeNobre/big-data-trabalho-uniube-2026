@@ -1,0 +1,24 @@
+# Subir o painel:              docker compose up --build
+#   -> http://localhost:8501
+# Rodar o ETL (baixa da ANP o que faltar e reprocessa database/processed/):
+#                               docker compose --profile etl run --rm pipeline
+
+services:
+  app:
+    build: .
+    image: anp-painel:latest
+    container_name: anp-painel
+    ports:
+      - "8501:8501"
+    volumes:
+      # dados ficam no host: o que o ETL gerar aparece no painel sem rebuild
+      - ./database:/app/database
+    restart: unless-stopped
+
+  pipeline:
+    build: .
+    image: anp-painel:latest   # mesma imagem do app, outro comando
+    profiles: ["etl"]          # não sobe junto com o app; só via --profile etl
+    command: ["python", "-m", "pipeline.build", "--download"]
+    volumes:
+      - ./database:/app/database
